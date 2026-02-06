@@ -9,6 +9,9 @@ function QuestionPage({ onYes }) {
   const audioRef = useRef(null)
   const catIdRef = useRef(0)
 
+  // Global speed multiplier based on NO clicks
+  const globalSpeedMultiplier = 1 + noClickCount * 0.1
+
   const handleNoClick = () => {
     // Grow Yes button by 10%
     setYesScale((prev) => prev * 1.1)
@@ -20,14 +23,12 @@ function QuestionPage({ onYes }) {
 
     // Spawn multiple Nyan cats - start with 3, up to 6
     const numCats = Math.min(3 + Math.floor(newClickCount / 2), 6)
-    // Speed increases 10% per click
-    const speedMultiplier = 1 + newClickCount * 0.1
+    const directions = ['left', 'right', 'top', 'bottom']
     const newCats = []
     for (let i = 0; i < numCats; i++) {
       newCats.push({
         id: catIdRef.current++,
-        fromRight: Math.random() > 0.5, // random direction for chaos
-        speedMultiplier,
+        direction: directions[Math.floor(Math.random() * directions.length)],
       })
     }
     setNyanCats((prev) => [...prev, ...newCats])
@@ -69,7 +70,11 @@ function QuestionPage({ onYes }) {
 
       {/* Nyan cats */}
       {nyanCats.map((cat) => (
-        <NyanCat key={cat.id} fromRight={cat.fromRight} speedMultiplier={cat.speedMultiplier} />
+        <NyanCat
+          key={cat.id}
+          direction={cat.direction}
+          speedMultiplier={globalSpeedMultiplier}
+        />
       ))}
 
       {/* Audio element */}

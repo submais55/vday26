@@ -190,11 +190,23 @@ body {
 /* Nyan Cat Styles */
 .nyan-cat {
   position: fixed;
-  top: var(--start-y, 50vh);
   z-index: 1000;
   pointer-events: none;
+}
+
+.nyan-cat.direction-left,
+.nyan-cat.direction-right {
+  top: var(--start-y, 50vh);
+  left: 0;
   animation: fly-across var(--duration, 2s) linear infinite;
   animation-direction: var(--direction, normal);
+}
+
+.nyan-cat.direction-top,
+.nyan-cat.direction-bottom {
+  top: 0;
+  left: var(--start-x, 50vw);
+  animation: var(--fly-animation) var(--duration, 2s) linear infinite;
 }
 
 .nyan-cat img {
@@ -240,6 +252,24 @@ body {
   }
   100% {
     transform: translateX(calc(100vw + 200px)) translateY(var(--vertical-travel, 0));
+  }
+}
+
+@keyframes fly-from-top {
+  0% {
+    transform: translateX(var(--start-x, 0)) translateY(-200px);
+  }
+  100% {
+    transform: translateX(var(--end-x, 0)) translateY(calc(100vh + 200px));
+  }
+}
+
+@keyframes fly-from-bottom {
+  0% {
+    transform: translateX(var(--start-x, 0)) translateY(calc(100vh + 200px));
+  }
+  100% {
+    transform: translateX(var(--end-x, 0)) translateY(-200px);
   }
 }
 
